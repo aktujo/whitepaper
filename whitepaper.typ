@@ -4,11 +4,11 @@
 #show: aktujo.with(
   title: "aktujo",
   subtitle: [Your documents, kept safe -- end to end],
-  version: "0.1",
+  version: "0.2",
   date: none,
   status: "Draft",
-  stand: "2026-11-06",
-  rev: "a67d6cc",
+  stand: "2026-12-25",
+  rev: "81900d6",
 )
 
 == 1. Summary
@@ -16,16 +16,18 @@
 aktujo takes care of the whole life of a document: #strong[capture] it -- scanned, photographed or uploaded --, #strong[improve]
 it, #strong[read] and #strong[label] it, keep every #strong[version] of it safe, #strong[find] it, #strong[share] it and run it through
 #strong[workflows] -- approved by one person, signed by the next --, every step in an #strong[audit log];. Documents are end-to-end encrypted and
-stay where their owners want them: on their own devices, synced directly between them, on a server of their own or
-in the cloud of an organisation.
+stay where their owners want them: on their own devices, synced through a relay that cannot read them, on a server of
+their own or in the cloud of an organisation.
 
 aktujo is built for every size: from an app on one computer to a cluster run by a Kubernetes operator with PostgreSQL
-and S3-compatible storage -- one edition, the same software. Its core is written in Rust, secure and fast, and is a
-library as well: aktujo runs as an application of its own, and other applications build it in -- in the falkOSS
-family spezado (accounting), notenwart (sheet music) and kernoid (mail, identity and files).
+and S3-compatible storage -- one edition, the same software. It is written in Rust, on the foundation of kernoid
+(storage, encryption, sync), and is a library as well: aktujo runs as an application of its own, and other applications
+can build it in -- in the falkOSS family spezado (accounting) and notenwart (sheet music).
 
 aktujo is free software published by falkOSS: #strong[everything included] -- no paid edition, no licence keys -- and #strong[no
 telemetry];.
+
+This paper describes where aktujo is going. What version 0.6 does already and what is still planned is in section 10.
 
 == 2. The problem
 <2-the-problem>
@@ -44,8 +46,8 @@ again -- in the falkOSS family alone there are three ways of storing files today
 
 == 3. Principles
 <3-principles>
-- #strong[Your documents, your choice of place.] Local-first: aktujo works on one device without any server. Syncing
-  directly between one\'s own devices, over a relay or through a server is a choice, not a requirement.
+- #strong[Your documents, your choice of place.] Local-first: aktujo works on one device without any server. Syncing over a
+  relay or through a server -- later also directly between one\'s own devices -- is a choice, not a requirement.
 - #strong[Sealed end to end.] What leaves a device is encrypted; servers and relays store and pass on what they cannot
   read.
 - #strong[The original stays the original.] Every document is kept byte for byte, named by its hash; a change makes a new
@@ -69,11 +71,11 @@ again -- in the falkOSS family alone there are three ways of storing files today
     [#strong[Capture];], [Upload files and folders, import from a scanner or by mail; later the mobile app photographs paper directly.],
     [#strong[Improve];], [Tools for scans and photos: find the page\'s edges, straighten a page shot at an angle (perspective), crop, rotate, black and white or greyscale, contrast; several pages into one document.],
     [#strong[Read];], [The text layer of digital PDFs, OCR for scans. aktujo suggests the kind of document and its fields from rules that are data -- kinds and rules a person defines for their own documents, whether letters, sheet music, research papers or a collection of books; templates to start from; programs that build aktujo in bring the rules of their trade.],
-    [#strong[Label];], [Tags, correspondents, kinds of documents and own fields; suggested from rules and from what was labelled before, confirmed by a person; rules that file new documents on their own once trusted.],
+    [#strong[Label];], [Folders, kinds of documents and own fields; suggested from rules and from what was labelled before, confirmed by a person; rules that file new documents on their own once trusted.],
     [#strong[Version];], [Every change -- a new scan, an edited page, a signature -- is a new version beside the old ones; any version can be opened, compared and restored.],
     [#strong[Keep];], [Originals by hash and an event log of every change; encrypted on the device and on the way; retention and deletion by rule.],
     [#strong[Find];], [Full-text search, also over encrypted documents on the device that holds the key; filters by kind, sender, date and field.],
-    [#strong[Share];], [With people and devices, with rights (read, add, manage); a household, a team, a tax adviser who may only read.],
+    [#strong[Share];], [With people and devices, by role (admin, user, guest or one of your own) and right; whole spaces, folders or single documents, also until a date; guest links for people without aktujo -- a household, a team, a tax adviser who may only read.],
     [#strong[Workflows];], [Chains of steps across people: first person A approves, then person B signs, then person C countersigns or files -- in order or side by side, with reminders, comments, rejections and a deadline per step; templates for recurring chains such as invoice approval, contracts or applications.],
     [#strong[Sign];], [Check the signatures of documents that arrive; sign as a step of a workflow or on its own -- also people without an account, by link; qualified signatures through the providers that are allowed to issue them (OPEN, see 7).],
     [#strong[Audit];], [One log per document and per workspace: who did what and when, chained by hash and signed, so a gap or a change shows; exported as a report with the document.],
@@ -91,25 +93,26 @@ again -- in the falkOSS family alone there are three ways of storing files today
     table.header([Setting], [What it is],),
     table.hline(),
     [#strong[One computer];], [The app with its data in a folder and SQLite; no server, no account.],
-    [#strong[Own devices];], [The same, synced between laptop, desktop and phone -- directly between the devices or through a relay that cannot read the data.],
+    [#strong[Own devices];], [The same, synced between laptop, desktop and phone through a relay that cannot read the data; later also directly between the devices.],
     [#strong[A server of one\'s own];], [A simple Docker Compose installation on a virtual machine or a small machine at home -- or `aktujo serve` directly; the web app for every browser.],
     [#strong[An organisation];], [Kubernetes for high availability: an operator that installs, updates and scales aktujo across several nodes, with PostgreSQL and S3-compatible object storage; login with OpenID Connect -- for example through kernoid.],
   )]
   , kind: table
   )
 
-The data stays the same in every setting, so moving from one to the next is a sync, not a migration.
+The data is to stay the same in every setting, so that moving from one to the next is a sync, not a migration.
 
 == 6. Built in, or on its own
 <6-built-in-or-on-its-own>
-aktujo\'s core is a set of Rust libraries: storage of originals (folder, S3, kernoid), the event log with sync,
-members and keys with end-to-end encryption, the relay; the document model, recognition and the scan tools. They are
-under the MIT licence, so any application may build them in -- also apps published in app stores.
+aktujo is built in two layers of Rust libraries. The foundation is kernoid\'s: storage of originals (folder, S3), the
+event log with sync, members and keys with end-to-end encryption. On it are aktujo\'s own: the document model, kinds and
+rules, recognition, the scan tools and an SDK that joins them. The libraries of both layers are under the MIT licence, so
+any application may build them in -- also apps published in app stores. The relay is a program of kernoid\'s, run by
+oneself.
 
-- #strong[spezado] keeps its receipts in it and reads invoices with it.
-- #strong[notenwart] reads sheet music with its recognition.
-- #strong[kernoid] offers it to its accounts: as the place where aktujo\'s data lives in an organisation, and with
-  aktujo\'s recognition for searching the files it stores.
+- #strong[spezado] is to keep its receipts in it and read invoices with it.
+- #strong[notenwart] is to read sheet music with its recognition.
+- #strong[kernoid] brings the foundation, the relay and, in an organisation, the accounts.
 - #strong[aktujo itself] -- command line, terminal, web app, later desktop and mobile apps -- is the application anyone can
   use on its own, without any of the others.
 
@@ -118,8 +121,10 @@ documents only the device can decrypt; established external programs (for exampl
 
 == 7. Security, audit and signatures
 <7-security-audit-and-signatures>
-- #strong[Encryption:] HPKE, XChaCha20-Poly1305 and Ed25519: every set of documents has its members, every member their
-  devices and keys, every device what it needs.
+- #strong[Encryption:] XChaCha20-Poly1305 for the content; keys are sealed with X25519 and ML-KEM-768 together and signed
+  with Ed25519 and ML-DSA-65 together, so that both the classical and the post-quantum half would have to be broken.
+  Every space has its members, every member their devices and keys, every device what it needs. An independent review
+  of the cryptography is still to be done (OPEN).
 - #strong[Audit log:] every step is an event of the log the sync is built on -- signed by the device that wrote it and
   chained by hash, so it is complete and cannot be changed unnoticed; in an organisation it can be kept longer than
   the documents it describes (OPEN: retention rules, GoBD).
@@ -150,17 +155,31 @@ contract, a certificate -- and the suffix #emph[-ujo] makes a container for it. 
 dictionaries, describes an #emph[aktujo] as a container for documents, at its simplest a folded sheet of cardboard \[1\].
 Said ak-TU-jo, stressed on the second-to-last syllable like every Esperanto word.
 
-== 10. Roadmap
-<10-roadmap>
-+ The core: storage of originals, event log, encryption, local storage, relay.
-+ Recognition in Rust, measured against Tesseract; the scan tools.
-+ aktujo 0.1: one person, one computer -- capture, improve, read, label, versions, keep (encrypted, in several
-  spaces), find; also as aktujo-minimal, without scanning and OCR. Import from other programs comes later (OPEN:
-  when).
-+ Sync between own devices and sharing; the audit log; the mobile app with the camera.
-+ Server and organisations: Docker Compose for one server; PostgreSQL, S3 and the Kubernetes operator for high
-  availability; kernoid as login and storage.
-+ Workflows and signatures: checking signatures, approval chains, signing, then qualified signatures.
+== 10. Where it stands, and the roadmap
+<10-where-it-stands-and-the-roadmap>
+Version 0.6 (December 2026) is a program for one\'s own computer -- Linux, macOS and Windows, in the browser, the
+terminal and on the command line. Before version 1.0 the format of the data may still change.
+
+#figure(
+  align(center)[#table(
+    columns: 2,
+    align: (auto,auto,),
+    table.header([Part], [State],),
+    table.hline(),
+    [Storage of originals, event log, encryption], [in 0.6, on kernoid\'s foundation],
+    [Capture (upload, watched folders), improve, read (text layer, OCR), kinds and fields as suggestions, folders, versions, search, export], [in 0.6],
+    [`aktujo-minimal`, without scanning and OCR], [in 0.6],
+    [Sync between devices and sharing through a relay; roles, groups, locks, retention, guest links], [in 0.6],
+    [Apps for computers and phones, with the camera], [in work],
+    [Server for organisations: accounts, PostgreSQL, S3], [in work],
+    [Docker Compose; the Kubernetes operator for high availability], [planned],
+    [The audit log as a report with the document], [planned],
+    [Direct sync between devices], [planned],
+    [Workflows and signatures: checking signatures, approval chains, signing, then qualified signatures], [planned],
+    [Import from other programs], [later (OPEN: when)],
+  )]
+  , kind: table
+  )
 
 == Sources
 <sources>

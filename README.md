@@ -4,7 +4,7 @@ The whitepaper of **aktujo** – your documents, kept safe – end to end. A [fa
 
 | File | Content | Status |
 |---|---|---|
-| [whitepaper.md](whitepaper.md) | the whitepaper – the only source | v0.1, outline |
+| [whitepaper.md](whitepaper.md) | the whitepaper – the only source | v0.2, outline |
 | [whitepaper.pdf](whitepaper.pdf) | set with Typst from the Markdown | generated |
 
 ## Building
