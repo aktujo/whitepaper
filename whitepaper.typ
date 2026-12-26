@@ -4,20 +4,20 @@
 #show: aktujo.with(
   title: "aktujo",
   subtitle: [Your documents, kept safe -- end to end],
-  version: "0.2",
+  version: "0.3",
   date: none,
   status: "Draft",
-  stand: "2026-12-25",
-  rev: "81900d6",
+  stand: "2026-12-26",
+  rev: "917cb57",
 )
 
 == 1. Summary
 <1-summary>
 aktujo takes care of the whole life of a document: #strong[capture] it -- scanned, photographed or uploaded --, #strong[improve]
 it, #strong[read] and #strong[label] it, keep every #strong[version] of it safe, #strong[find] it, #strong[share] it and run it through
-#strong[workflows] -- approved by one person, signed by the next --, every step in an #strong[audit log];. Documents are end-to-end encrypted and
-stay where their owners want them: on their own devices, synced through a relay that cannot read them, on a server of
-their own or in the cloud of an organisation.
+#strong[workflows] -- approved by one person, signed by the next --, every step in an #strong[audit log];. Documents stay where their
+owners want them: end-to-end encrypted on their own devices, synced through a relay that cannot read them, or on a server
+of their own or of their organisation, which can.
 
 aktujo is built for every size: from an app on one computer to a cluster run by a Kubernetes operator with PostgreSQL
 and S3-compatible storage -- one edition, the same software. It is written in Rust, on the foundation of kernoid
@@ -27,7 +27,7 @@ can build it in -- in the falkOSS family spezado (accounting) and notenwart (she
 aktujo is free software published by falkOSS: #strong[everything included] -- no paid edition, no licence keys -- and #strong[no
 telemetry];.
 
-This paper describes where aktujo is going. What version 0.6 does already and what is still planned is in section 10.
+This paper describes where aktujo is going. What version 0.7 does already and what is still planned is in section 10.
 
 == 2. The problem
 <2-the-problem>
@@ -48,8 +48,9 @@ again -- in the falkOSS family alone there are three ways of storing files today
 <3-principles>
 - #strong[Your documents, your choice of place.] Local-first: aktujo works on one device without any server. Syncing over a
   relay or through a server -- later also directly between one\'s own devices -- is a choice, not a requirement.
-- #strong[Sealed end to end.] What leaves a device is encrypted; servers and relays store and pass on what they cannot
-  read.
+- #strong[Sealed end to end.] What leaves a device is encrypted; a relay stores and passes on what it cannot read. The one
+  exception is chosen, not hidden: a server that people use from their browsers holds the keys and can read its spaces.
+  It belongs where its operator may read them -- an office, a school, a club.
 - #strong[The original stays the original.] Every document is kept byte for byte, named by its hash; a change makes a new
   version, never overwrites. Everything aktujo reads from it is a #strong[suggestion] that a person confirms -- nothing is
   changed behind their back.
@@ -94,8 +95,8 @@ again -- in the falkOSS family alone there are three ways of storing files today
     table.hline(),
     [#strong[One computer];], [The app with its data in a folder and SQLite; no server, no account.],
     [#strong[Own devices];], [The same, synced between laptop, desktop and phone through a relay that cannot read the data; later also directly between the devices.],
-    [#strong[A server of one\'s own];], [A simple Docker Compose installation on a virtual machine or a small machine at home -- or `aktujo serve` directly; the web app for every browser.],
-    [#strong[An organisation];], [Kubernetes for high availability: an operator that installs, updates and scales aktujo across several nodes, with PostgreSQL and S3-compatible object storage; login with OpenID Connect -- for example through kernoid.],
+    [#strong[A server of one\'s own];], [`aktujo serve` with accounts, on a virtual machine or a small machine at home, later also as a simple Docker Compose installation; the web app for every browser. The accounts are its own, on PostgreSQL, or at an OpenID provider, with everything in one folder.],
+    [#strong[An organisation];], [The same server for one or several organisations, with PostgreSQL and S3-compatible object storage; login with OpenID Connect -- for example through kernoid. Later Kubernetes for high availability: an operator that installs, updates and scales aktujo across several nodes.],
   )]
   , kind: table
   )
@@ -128,7 +129,7 @@ documents only the device can decrypt; established external programs (for exampl
 - #strong[Audit log:] every step is an event of the log the sync is built on -- signed by the device that wrote it and
   chained by hash, so it is complete and cannot be changed unnoticed; in an organisation it can be kept longer than
   the documents it describes (OPEN: retention rules, GoBD).
-- #strong[Recovery] without a server that could read along: a recovery code, a second device, or -- in an organisation --
+- #strong[Recovery] of a space on one\'s own devices, without a server that could read along: a recovery code, a second device, or -- in an organisation --
   a recovery the organisation holds, if it chooses so.
 - #strong[Signatures] in three steps: first checking the signatures of incoming documents (PAdES); then signing within
   workflows -- simple and advanced electronic signatures under eIDAS, with identities from an OpenID Connect provider such
@@ -157,8 +158,9 @@ Said ak-TU-jo, stressed on the second-to-last syllable like every Esperanto word
 
 == 10. Where it stands, and the roadmap
 <10-where-it-stands-and-the-roadmap>
-Version 0.6 (December 2026) is a program for one\'s own computer -- Linux, macOS and Windows, in the browser, the
-terminal and on the command line. Before version 1.0 the format of the data may still change.
+Version 0.7 (December 2026) is a program for one\'s own computer -- Linux, macOS and Windows, in the browser, the
+terminal and on the command line -- and, new in this version, a server for many people. Before version 1.0 the format of
+the data may still change.
 
 #figure(
   align(center)[#table(
@@ -166,12 +168,13 @@ terminal and on the command line. Before version 1.0 the format of the data may 
     align: (auto,auto,),
     table.header([Part], [State],),
     table.hline(),
-    [Storage of originals, event log, encryption], [in 0.6, on kernoid\'s foundation],
-    [Capture (upload, watched folders), improve, read (text layer, OCR), kinds and fields as suggestions, folders, versions, search, export], [in 0.6],
-    [`aktujo-minimal`, without scanning and OCR], [in 0.6],
-    [Sync between devices and sharing through a relay; roles, groups, locks, retention, guest links], [in 0.6],
+    [Storage of originals, event log, encryption], [in 0.7, on kernoid\'s foundation],
+    [Capture (upload, watched folders), improve, read (text layer, OCR), kinds and fields as suggestions, folders, versions, search, export], [in 0.7],
+    [`aktujo-minimal`, without scanning and OCR], [in 0.7],
+    [Sync between devices and sharing through a relay; roles, groups, locks, retention, guest links], [in 0.7],
+    [Server for organisations: accounts of its own or at an OpenID provider, PostgreSQL or SQLite, S3; one process, in the browser], [in 0.7 (OPEN: certificates by ACME are not tried yet, large archives not measured)],
     [Apps for computers and phones, with the camera], [in work],
-    [Server for organisations: accounts, PostgreSQL, S3], [in work],
+    [The apps at a server; several processes side by side], [planned],
     [Docker Compose; the Kubernetes operator for high availability], [planned],
     [The audit log as a report with the document], [planned],
     [Direct sync between devices], [planned],
