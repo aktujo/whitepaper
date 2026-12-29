@@ -4,147 +4,153 @@
 #show: aktujo.with(
   title: "aktujo",
   subtitle: [Your documents, kept safe -- end to end],
-  version: "0.3",
+  version: "0.4",
   date: none,
   status: "Draft",
-  stand: "2026-12-26",
-  rev: "917cb57",
+  stand: "2026-12-29",
+  rev: "7bb51ad",
 )
 
-== 1. Summary
-<1-summary>
-aktujo takes care of the whole life of a document: #strong[capture] it -- scanned, photographed or uploaded --, #strong[improve]
-it, #strong[read] and #strong[label] it, keep every #strong[version] of it safe, #strong[find] it, #strong[share] it and run it through
-#strong[workflows] -- approved by one person, signed by the next --, every step in an #strong[audit log];. Documents stay where their
-owners want them: end-to-end encrypted on their own devices, synced through a relay that cannot read them, or on a server
-of their own or of their organisation, which can.
+#emph[This paper says why aktujo exists and what it wants to become. What it can do today is in the
+#link("https://github.com/aktujo/aktujo")[main repository];.]
 
-aktujo is built for every size: from an app on one computer to a cluster run by a Kubernetes operator with PostgreSQL
-and S3-compatible storage -- one edition, the same software. It is written in Rust, on the foundation of kernoid
-(storage, encryption, sync), and is a library as well: aktujo runs as an application of its own, and other applications
-can build it in -- in the falkOSS family spezado (accounting) and notenwart (sheet music).
+== 1. The problem
+<1-the-problem>
+Every life leaves a trail of documents. A birth certificate, a school report, an employment contract, a doctor\'s letter,
+a tenancy agreement, a will. Every organisation has its own: invoices, minutes, permits, personnel files. Most of them
+are looked at once and then lie somewhere for years -- until the day one of them decides something. Then it has to be
+found, it has to be the right version, and sometimes somebody has to believe that it was never altered.
 
-aktujo is free software published by falkOSS: #strong[everything included] -- no paid edition, no licence keys -- and #strong[no
-telemetry];.
+Few things say more about a person. Together, a household\'s documents tell what its members earn, what they suffer from,
+whom they married and from whom they parted, what they own and what they owe.
 
-This paper describes where aktujo is going. What version 0.7 does already and what is still planned is in section 10.
+And yet this is how they are usually kept: some in a folder on a shelf, some in an e-mail inbox, some in a photo gallery
+between holiday pictures, some with a cloud provider, a few on a laptop nobody has backed up. Four questions show what is
+wrong with that:
 
-== 2. The problem
-<2-the-problem>
-Paper and PDFs pile up in every household and every organisation: notices, contracts, policies, payslips, medical
-letters, warranties, invoices. Handling them takes several tools -- a scanner app, a cloud folder, a document manager,
-a service for signatures, e-mail for approvals -- and each of them holds a copy, while nobody can say afterwards who
-saw, changed, approved or signed what. The documents are among the most personal data there is,
-yet most of these tools keep them readable to whoever runs the server.
+- #strong[Would you find it?] Not \"is it somewhere\", but: now, on the phone, at the counter of an office.
+- #strong[Who else can read it?] Whoever runs the place where the documents lie, as long as they lie there in the clear.
+- #strong[Is it still the original?] A scan that was cropped, a contract that exists in three versions, a file that was
+  overwritten: often nobody can say any more what was there first.
+- #strong[Who agreed to it?] Approvals live in e-mails, signatures in the service of yet another provider, and a year later
+  no one can put the two back together.
 
-Free document managers exist, but they are servers: they need to be installed and run, they keep documents
-unencrypted, and taking a picture with a phone or signing a document needs other tools (assessment, #strong[OPEN];: to be
-verified against paperless-ngx and others before publication).
+There is a tool for each of these questions. That is the problem: each tool holds a copy of its own, and none of them
+answers all four.
 
-And every application that wants to work offline, sync between devices and encrypt end to end builds that layer
-again -- in the falkOSS family alone there are three ways of storing files today.
+== 2. How it came to this
+<2-how-it-came-to-this>
+The wish is old. In July 1945 the engineer Vannevar Bush described the #emph[memex];, a desk in which a person stores all their
+books, records and communications and finds them again faster than in any cabinet \[1\]. It was a private device. What was
+in it belonged to the person who sat at it.
 
-== 3. Principles
-<3-principles>
-- #strong[Your documents, your choice of place.] Local-first: aktujo works on one device without any server. Syncing over a
-  relay or through a server -- later also directly between one\'s own devices -- is a choice, not a requirement.
-- #strong[Sealed end to end.] What leaves a device is encrypted; a relay stores and passes on what it cannot read. The one
-  exception is chosen, not hidden: a server that people use from their browsers holds the keys and can read its spaces.
-  It belongs where its operator may read them -- an office, a school, a club.
-- #strong[The original stays the original.] Every document is kept byte for byte, named by its hash; a change makes a new
-  version, never overwrites. Everything aktujo reads from it is a #strong[suggestion] that a person confirms -- nothing is
-  changed behind their back.
-- #strong[Every step on record.] Who added, opened, changed, shared, approved or signed a document is written to an audit
-  log that cannot be changed unnoticed.
-- #strong[One edition for everyone.] The same software for one person and for an enterprise; every feature free.
-- #strong[No telemetry.] aktujo connects only where it is needed or where its user asks it to.
-- #strong[Built to be built in.] The core is a set of libraries with a stable interface, so other applications can use it
-  instead of writing their own.
+It came differently. Documents did become digital, but in two places that Bush\'s desk did not foresee.
 
-== 4. The life of a document
-<4-the-life-of-a-document>
-#figure(
-  align(center)[#table(
-    columns: 2,
-    align: (auto,auto,),
-    table.header([Step], [What aktujo does],),
-    table.hline(),
-    [#strong[Capture];], [Upload files and folders, import from a scanner or by mail; later the mobile app photographs paper directly.],
-    [#strong[Improve];], [Tools for scans and photos: find the page\'s edges, straighten a page shot at an angle (perspective), crop, rotate, black and white or greyscale, contrast; several pages into one document.],
-    [#strong[Read];], [The text layer of digital PDFs, OCR for scans. aktujo suggests the kind of document and its fields from rules that are data -- kinds and rules a person defines for their own documents, whether letters, sheet music, research papers or a collection of books; templates to start from; programs that build aktujo in bring the rules of their trade.],
-    [#strong[Label];], [Folders, kinds of documents and own fields; suggested from rules and from what was labelled before, confirmed by a person; rules that file new documents on their own once trusted.],
-    [#strong[Version];], [Every change -- a new scan, an edited page, a signature -- is a new version beside the old ones; any version can be opened, compared and restored.],
-    [#strong[Keep];], [Originals by hash and an event log of every change; encrypted on the device and on the way; retention and deletion by rule.],
-    [#strong[Find];], [Full-text search, also over encrypted documents on the device that holds the key; filters by kind, sender, date and field.],
-    [#strong[Share];], [With people and devices, by role (admin, user, guest or one of your own) and right; whole spaces, folders or single documents, also until a date; guest links for people without aktujo -- a household, a team, a tax adviser who may only read.],
-    [#strong[Workflows];], [Chains of steps across people: first person A approves, then person B signs, then person C countersigns or files -- in order or side by side, with reminders, comments, rejections and a deadline per step; templates for recurring chains such as invoice approval, contracts or applications.],
-    [#strong[Sign];], [Check the signatures of documents that arrive; sign as a step of a workflow or on its own -- also people without an account, by link; qualified signatures through the providers that are allowed to issue them (OPEN, see 7).],
-    [#strong[Audit];], [One log per document and per workspace: who did what and when, chained by hash and signed, so a gap or a change shows; exported as a report with the document.],
-    [#strong[Hand over];], [Pass a document on without copying it -- an invoice becomes a receipt in spezado, same original, same hash; export everything at any time in an open format.],
-  )]
-  , kind: table
-  )
+The one is #strong[somebody else\'s computer];. Storage in the cloud solved the most tedious part, having everything on every
+device, and it did so well that hardly anyone asked about the price. The price is that the provider holds the documents
+#emph[and] the means to read them. Trust took the place of the lock.
 
-== 5. Where it runs
-<5-where-it-runs>
-#figure(
-  align(center)[#table(
-    columns: 2,
-    align: (auto,auto,),
-    table.header([Setting], [What it is],),
-    table.hline(),
-    [#strong[One computer];], [The app with its data in a folder and SQLite; no server, no account.],
-    [#strong[Own devices];], [The same, synced between laptop, desktop and phone through a relay that cannot read the data; later also directly between the devices.],
-    [#strong[A server of one\'s own];], [`aktujo serve` with accounts, on a virtual machine or a small machine at home, later also as a simple Docker Compose installation; the web app for every browser. The accounts are its own, on PostgreSQL, or at an OpenID provider, with everything in one folder.],
-    [#strong[An organisation];], [The same server for one or several organisations, with PostgreSQL and S3-compatible object storage; login with OpenID Connect -- for example through kernoid. Later Kubernetes for high availability: an operator that installs, updates and scales aktujo across several nodes.],
-  )]
-  , kind: table
-  )
+The other is #strong[a server of one\'s own];. Those who did not want to pay that price began to build. #emph[Paperless] started as
+one person\'s way out of the paper pile; #emph[Paperless-ng] and today\'s #emph[paperless-ngx] carried it on, by now for more than
+ten years \[2\]. It showed two things: how many people want to have their documents in their own hands -- and that until now
+this has meant running a server.
 
-The data is to stay the same in every setting, so that moving from one to the next is a sync, not a migration.
+So a choice remained that should not be one: convenient and read along, or private and an administrator in one\'s spare
+time.
 
-== 6. Built in, or on its own
-<6-built-in-or-on-its-own>
-aktujo is built in two layers of Rust libraries. The foundation is kernoid\'s: storage of originals (folder, S3), the
-event log with sync, members and keys with end-to-end encryption. On it are aktujo\'s own: the document model, kinds and
-rules, recognition, the scan tools and an SDK that joins them. The libraries of both layers are under the MIT licence, so
-any application may build them in -- also apps published in app stores. The relay is a program of kernoid\'s, run by
-oneself.
+== 3. What there is today
+<3-what-there-is-today>
+#strong[paperless-ngx] is the best-known free document archive, and for good reason. It recognises text in more than a hundred
+languages, files by rules or by learning from what was filed before, fetches mail, knows permissions for single
+documents, keeps the original beside an archival copy, several versions of a file and a history of the changes \[2, 3\]. Whoever
+runs a server at home and trusts it is well served by it.
 
-- #strong[spezado] is to keep its receipts in it and read invoices with it.
-- #strong[notenwart] is to read sheet music with its recognition.
-- #strong[kernoid] brings the foundation, the relay and, in an organisation, the accounts.
-- #strong[aktujo itself] -- command line, terminal, web app, later desktop and mobile apps -- is the application anyone can
-  use on its own, without any of the others.
+It leaves off where aktujo begins, and it says so itself. Its documents are stored in clear text, without encryption, and
+its own README therefore advises never to run it on a host one does not trust; the safest place is a server at home, with
+backups \[4\]. It is a web application with a database and a message broker \[5\]: without the server there is no archive. The apps
+for phones come from the community, not from the project \[2\]. Its workflows file, tag, mail and notify; a step in which a
+person approves or signs is not among those the documentation lists \[6\].
 
-Recognition is written in Rust so that it runs everywhere -- on servers, on phones, in the browser -- also over
-documents only the device can decrypt; established external programs (for example Tesseract) can be plugged in.
+#strong[Mayan EDMS] comes from the other side, the organisation. It has versions, roles, a record of every action, and a
+workflow engine that knows states such as review and approval, and it checks digital signatures \[7\]. It is built as a server
+installation -- at least 4 GB of memory and PostgreSQL \[8\] --, not for the phone of someone who has just received a letter.
 
-== 7. Security, audit and signatures
-<7-security-audit-and-signatures>
-- #strong[Encryption:] XChaCha20-Poly1305 for the content; keys are sealed with X25519 and ML-KEM-768 together and signed
-  with Ed25519 and ML-DSA-65 together, so that both the classical and the post-quantum half would have to be broken.
-  Every space has its members, every member their devices and keys, every device what it needs. An independent review
-  of the cryptography is still to be done (OPEN).
-- #strong[Audit log:] every step is an event of the log the sync is built on -- signed by the device that wrote it and
-  chained by hash, so it is complete and cannot be changed unnoticed; in an organisation it can be kept longer than
-  the documents it describes (OPEN: retention rules, GoBD).
-- #strong[Recovery] of a space on one\'s own devices, without a server that could read along: a recovery code, a second device, or -- in an organisation --
-  a recovery the organisation holds, if it chooses so.
-- #strong[Signatures] in three steps: first checking the signatures of incoming documents (PAdES); then signing within
-  workflows -- simple and advanced electronic signatures under eIDAS, with identities from an OpenID Connect provider such
-  as kernoid; then qualified signatures through those who are allowed to issue them: qualified trust service
-  providers and the European Digital Identity Wallet. aktujo does not become a trust service provider itself.
-  #strong[OPEN:] the legal requirements per kind of document, the state of the German wallet, Rust libraries for PAdES.
+#strong[Papra] is younger and deliberately simple. It can encrypt what it stores, every document with a key of its own. But the
+key that opens those keys belongs to whoever runs the instance, and its documentation says plainly what follows: if the
+whole instance is compromised, the documents are accessible \[9\].
 
-== 8. Licences and governance
-<8-licences-and-governance>
-aktujo is free software published by falkOSS -- everything included, no telemetry. The program is under
-AGPL-3.0-or-later; the libraries other projects build on and the apps for the app stores are under MIT; this text is
-under CC BY 4.0.
+#strong[Cloud storage with end-to-end encryption];, such as the encrypted folders of Nextcloud, protects the content even from
+the server \[10\]. But it keeps files, not documents: a folder does not know that it holds a contract, when that contract ends,
+or who has agreed to it.
 
-== 9. The name
-<9-the-name>
+None of this is a reproach. Each of these programs does well what it set out to do. But whoever wants a document to be
+unreadable to the server #strong[and] easy to find, unaltered #strong[and] easy to work with, private #strong[and] shared with the right
+person, has to choose today.
+
+== 4. The idea
+<4-the-idea>
+#strong[The document stays with the person, not with the server.] Everything else follows from that.
+
+If the archive lives on the devices of the people it belongs to, it needs no server to work. A server becomes what it
+should be: a help for syncing, not the place where the documents are. What only passes through need not be readable
+there. And what is recognised, sorted and searched on one\'s own device can be found without anybody else reading it.
+
+Six principles come out of this:
+
+- #strong[Your documents, your choice of place.] One device, several, a server of one\'s own, an organisation. Moving from one
+  to the next is a sync, not a migration.
+- #strong[Sealed end to end.] What leaves a device is encrypted. There is one exception, and it is chosen, not hidden: a server
+  that people use from their browsers can read what it shows them. It belongs with an operator who may read it -- an
+  office, a school, a club.
+- #strong[The original stays the original.] A document is kept byte for byte and named by its content. A change is a new
+  version, never the end of the old one.
+- #strong[The machine suggests, a person decides.] Text recognition and rules take over the tedious part. What a document is
+  and says is confirmed by someone who has read it.
+- #strong[Every step on record.] Who added, changed, shared, approved or signed something is written into a log that cannot be
+  altered unnoticed.
+- #strong[Built to be built in.] Sheet music, receipts and research papers are documents, too. Instead of every program
+  inventing its own store for them, they can share one that is made well.
+
+== 5. The vision
+<5-the-vision>
+A letter arrives. You hold the phone over it, and it is where it belongs: straightened, readable, recognised as what it
+is, with its deadline noted. The paper can go. In ten years you will find it with two words, and you will be able to show that it
+is the same one.
+
+Your partner has it as well, because you share the folder. Your tax adviser sees this year\'s receipts until the end of
+the month and nothing after that. The provider who carries all this from device to device knows that something was
+carried, but not what.
+
+In a club, the treasurer submits an invoice, the chair approves it, a third person signs. Nobody sends an attachment. A
+year later the auditors do not ask around; they read the log.
+
+An office with a thousand employees uses the same software as the family next door. Not a smaller one and a bigger one,
+but the same, with every feature, because privacy is no premium feature.
+
+And when someone writes a program for something nobody has thought of yet, a register of old recipes or the archive of a
+village, they do not have to solve again how documents are kept safe, synced and shared. That part is there, and it is
+free.
+
+That is the aim: #strong[a place for documents that is as private as the drawer at home and as handy as the cloud] -- and that
+lasts as long as the documents have to. Whoever wants to leave can take everything along, in formats that other programs
+read.
+
+== 6. Why free and open
+<6-why-free-and-open>
+An archive is a promise over decades. Contracts, certificates and records of property outlive companies, price lists and
+business models. Whoever entrusts their documents to a program must be able to open them even when its makers no longer
+exist. That is possible only if anyone may read, run and carry on the program and the format.
+
+Encryption needs openness for another reason: \"we cannot read your documents\" is a sentence one should not have to
+believe. It has to be possible to check it.
+
+aktujo is therefore free software, published by falkOSS: the program under AGPL-3.0-or-later, so that improvements stay
+free even when someone offers it as a service; the libraries and the apps under MIT, so that any program may build them
+in. There is one edition with everything in it, and no telemetry. A program that keeps people\'s most personal papers has
+no business reporting on them.
+
+== 7. The name
+<7-the-name>
 ```
 akto   a document that attests something
  -ujo  a container for it
@@ -153,38 +159,33 @@ akto   a document that attests something
 
 #emph[aktujo] is Esperanto for a document folder. #emph[akto] is an official document that attests something -- a notice, a
 contract, a certificate -- and the suffix #emph[-ujo] makes a container for it. The Reta Vortaro, one of the standard
-dictionaries, describes an #emph[aktujo] as a container for documents, at its simplest a folded sheet of cardboard \[1\].
+dictionaries, describes an #emph[aktujo] as a container for documents, at its simplest a folded sheet of cardboard \[11\].
 Said ak-TU-jo, stressed on the second-to-last syllable like every Esperanto word.
-
-== 10. Where it stands, and the roadmap
-<10-where-it-stands-and-the-roadmap>
-Version 0.7 (December 2026) is a program for one\'s own computer -- Linux, macOS and Windows, in the browser, the
-terminal and on the command line -- and, new in this version, a server for many people. Before version 1.0 the format of
-the data may still change.
-
-#figure(
-  align(center)[#table(
-    columns: 2,
-    align: (auto,auto,),
-    table.header([Part], [State],),
-    table.hline(),
-    [Storage of originals, event log, encryption], [in 0.7, on kernoid\'s foundation],
-    [Capture (upload, watched folders), improve, read (text layer, OCR), kinds and fields as suggestions, folders, versions, search, export], [in 0.7],
-    [`aktujo-minimal`, without scanning and OCR], [in 0.7],
-    [Sync between devices and sharing through a relay; roles, groups, locks, retention, guest links], [in 0.7],
-    [Server for organisations: accounts of its own or at an OpenID provider, PostgreSQL or SQLite, S3; one process, in the browser], [in 0.7 (OPEN: certificates by ACME are not tried yet, large archives not measured)],
-    [Apps for computers and phones, with the camera], [in work],
-    [The apps at a server; several processes side by side], [planned],
-    [Docker Compose; the Kubernetes operator for high availability], [planned],
-    [The audit log as a report with the document], [planned],
-    [Direct sync between devices], [planned],
-    [Workflows and signatures: checking signatures, approval chains, signing, then qualified signatures], [planned],
-    [Import from other programs], [later (OPEN: when)],
-  )]
-  , kind: table
-  )
 
 == Sources
 <sources>
-\[1\] Reta Vortaro, article #emph[akt/o];, entry #emph[aktujo];. #link("https://www.reta-vortaro.de/revo/art/akt.html") (retrieved
-2026-11-04).
+Web pages retrieved on 2026-12-29 unless noted otherwise.
+
+\[1\] Vannevar Bush, #emph[As We May Think];, The Atlantic, July 1945. #link("https://www.w3.org/History/1945/vbush/vbush.txt")
+
+\[2\] paperless-ngx, documentation, start page (features, community apps, history). #link("https://docs.paperless-ngx.com/")
+
+\[3\] paperless-ngx, documentation, usage (originals, versions, history of changes) and permissions.
+#link("https://docs.paperless-ngx.com/usage/");, #link("https://docs.paperless-ngx.com/permissions/")
+
+\[4\] paperless-ngx, README, \"Important Note\". #link("https://github.com/paperless-ngx/paperless-ngx")
+
+\[5\] paperless-ngx, documentation, installation without containers. #link("https://docs.paperless-ngx.com/bare-metal/")
+
+\[6\] paperless-ngx, documentation, workflows. #link("https://docs.paperless-ngx.com/workflows/")
+
+\[7\] Mayan EDMS, documentation, features. #link("https://docs.mayan-edms.com/chapters/features.html")
+
+\[8\] Mayan EDMS, documentation, requirements. #link("https://docs.mayan-edms.com/chapters/requirements.html")
+
+\[9\] Papra, documentation, document encryption. #link("https://docs.papra.app/guides/document-encryption/")
+
+\[10\] Nextcloud, encryption. #link("https://nextcloud.com/encryption/")
+
+\[11\] Reta Vortaro, article #emph[akt/o];, entry #emph[aktujo];. #link("https://www.reta-vortaro.de/revo/art/akt.html") (retrieved
+2026-11-04)
