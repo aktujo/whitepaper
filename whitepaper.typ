@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "b3d544f",
+  rev: "6a03369",
 )
 
 #emph[This paper says why aktujo exists and what it wants to become. What it can do today is in the
@@ -25,7 +25,7 @@ Few things say more about a person. Together, a household\'s documents tell what
 whom they married and from whom they parted, what they own and what they owe.
 
 And yet this is how they are usually kept: some in a folder on a shelf, some in an e-mail inbox, some in a photo gallery
-between holiday pictures, some with a cloud provider, a few on a laptop nobody has backed up. Four questions show what is
+between holiday pictures, some with a cloud provider, a few on a laptop nobody has backed up. Five questions show what is
 wrong with that:
 
 - #strong[Would you find it?] Not \"is it somewhere\", but: now, on the phone, at the counter of an office.
@@ -34,9 +34,11 @@ wrong with that:
   overwritten: often nobody can say any more what was there first.
 - #strong[Who agreed to it?] Approvals live in e-mails, signatures in the service of yet another provider, and a year later
   no one can put the two back together.
+- #strong[Will it still open in twenty years?] And if not for you, then for the person who needs it when you are no longer
+  there? Accounts are closed, programs disappear, passwords are taken to the grave.
 
-There is a tool for each of these questions. That is the problem: each tool holds a copy of its own, and none of them
-answers all four.
+There is a tool for each of these questions. That is the problem: each tool holds a copy of its own, and we know of
+none that answers all five.
 
 == 2. How it came to this
 <2-how-it-came-to-this>
