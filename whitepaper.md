@@ -164,16 +164,20 @@ Safe does not only mean that no stranger gets in. It also means that the right p
 
 ## 6. The vision
 
-A letter arrives. You hold the phone over it, and it is where it belongs: straightened, readable, recognised as what it
-is, with its deadline noted. The paper can go. In ten years you will find it with two words, and you will be able to show that it
-is the same one.
+A letter arrives. You hold the phone over it, and it is where it belongs: straightened, readable, recognised as what
+it is, with its deadline noted. Most paper can go after that. For the few sheets that have to stay, it says so, and
+where they lie. In ten years you will find it with two words, and you will be able to show that it is the same one.
 
 Your partner has it as well, because you share the folder. Your tax adviser sees this year's receipts until the end of
-the month and nothing after that. The provider who carries all this from device to device knows that something was
-carried, but not what.
+the month. Then the door closes. What they have taken along by then they keep, as they would with paper. The provider
+who carries all this from device to device knows that something was carried, but not what.
 
 In a club, the treasurer submits an invoice, the chair approves it, a third person signs. Nobody sends an attachment. A
 year later the auditors do not ask around; they read the log.
+
+And one day somebody is no longer there. The daughter does not have to search through drawers or guess passwords. She
+opens what was meant for her, finds the insurance policy and reads where the will lies. What was not meant for her
+stays closed.
 
 An office with a thousand employees uses the same software as the family next door. Not a smaller one and a bigger one,
 but the same, with every feature, because privacy is no premium feature.
