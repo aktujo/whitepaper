@@ -64,10 +64,10 @@ time.
 
 ## 3. What there is today
 
-**paperless-ngx** is the best-known free document archive, and for good reason. It recognises text in more than a hundred
-languages, files by rules or by learning from what was filed before, fetches mail, knows permissions for single
-documents, keeps the original beside an archival copy, several versions of a file and a history of the changes [2, 4]. Whoever
-runs a server at home and trusts it is well served by it.
+**paperless-ngx** is a well-known free document archive, and for good reason. It recognises text in more than a
+hundred languages, files by rules or by learning from what was filed before, fetches mail, knows permissions for
+single documents, keeps the original beside an archival copy, several versions of a file and a history of the changes
+[2, 4]. Whoever runs a server at home and trusts it is well served by it.
 
 It leaves off where aktujo begins, and it says so itself. Its documents are stored in clear text, without encryption, and
 its own README therefore advises never to run it on a host one does not trust; the safest place is a server at home, with
@@ -75,21 +75,29 @@ backups [5]. It is a web application with a database and a message broker [6]: w
 for phones come from the community, not from the project [2]. Its workflows file, tag, mail and notify; a step in which a
 person approves or signs is not among those the documentation lists [7].
 
+**Docspell** has a similar aim. It suggests correspondents, tags and dates by learning from what is there, and shares
+documents through links. It, too, is a server, made of several parts, and its list of features names no encryption of
+what it stores [8, 9].
+
 **Mayan EDMS** comes from the other side, the organisation. It has versions, roles, a record of every action, and a
-workflow engine that knows states such as review and approval, and it checks digital signatures [8]. It is built as a server
-installation – at least 4 GB of memory and PostgreSQL [9] –, not for the phone of someone who has just received a letter.
+workflow engine that knows states such as review and approval, and it checks digital signatures and can record
+handwritten ones [10]. It is built as a server installation – at least 4 GB of memory and PostgreSQL [11] –, not for the
+phone of someone who has just received a letter.
 
 **Papra** is younger and deliberately simple. It can encrypt what it stores, every document with a key of its own. But the
 key that opens those keys belongs to whoever runs the instance, and its documentation says plainly what follows: if the
-whole instance is compromised, the documents are accessible [10].
+whole instance is compromised, the documents are accessible [12].
 
 **Cloud storage with end-to-end encryption**, such as the encrypted folders of Nextcloud, protects the content even from
-the server [11]. But it keeps files, not documents: a folder does not know that it holds a contract, when that contract ends,
+the server [13]. But it keeps files, not documents: a folder does not know that it holds a contract, when that contract ends,
 or who has agreed to it.
 
 None of this is a reproach. Each of these programs does well what it set out to do. But whoever wants a document to be
 unreadable to the server **and** easy to find, unaltered **and** easy to work with, private **and** shared with the right
 person, has to choose today.
+
+This is the gap that aktujo is made for. It does not close it in one day, and approvals and signatures are a part that
+is still to come. How far it has got is in the [main repository](https://github.com/aktujo/aktujo).
 
 ## 4. The idea
 
@@ -120,7 +128,7 @@ Six principles come out of this:
 An archive that only its owner can open has a weak spot, and that is the owner. A provider who holds the keys can help
 somebody who has forgotten their password. aktujo cannot, and this is no oversight: whoever could help could also
 read. Proton, which encrypts mail and files, says it just as plainly: without a method of recovery, one risks losing
-access to one's data for good [12].
+access to one's data for good [14].
 
 With a single message that is annoying. With an archive that is to last for decades it is the most important question
 of all, because in the course of a life everything happens that can happen.
@@ -132,8 +140,8 @@ in the settings.
 
 **Somebody dies.** That is the very moment when documents are needed: the insurance policy, the deed to the house, the
 account nobody knew about. Others have found ways. With Apple one can name a person who gets access after one's death,
-with a key and the death certificate [13]. With Bitwarden a trusted person can ask for access and gets it after a
-waiting time, unless the owner refuses [14]. In aktujo, too, one should be able to settle during one's lifetime who
+with a key and the death certificate [15]. With Bitwarden a trusted person can ask for access and gets it after a
+waiting time, unless the owner refuses [16]. In aktujo, too, one should be able to settle during one's lifetime who
 may open what one day, without anybody getting in unnoticed.
 
 **The program goes out of use.** Every program does at some point, and this one will, too. That is why the originals
@@ -142,7 +150,7 @@ folder at any time, with everything that was read, filed and decided beside it, 
 programs can read. An archive is only as good as the way out of it.
 
 **Some paper has to stay paper.** A scan is not always worth as much as the sheet. In Germany, for example, a will
-made without a notary has to be written and signed by hand [15]. The scan helps to find it. It does not replace it.
+made without a notary has to be written and signed by hand [17]. The scan helps to find it. It does not replace it.
 An archive should know this about a document and say where the paper lies.
 
 Safe does not only mean that no stranger gets in. It also means that the right person still does.
@@ -195,7 +203,7 @@ akto   a document that attests something
 
 *aktujo* is Esperanto for a document folder. *akto* is an official document that attests something – a notice, a
 contract, a certificate – and the suffix *-ujo* makes a container for it. The Reta Vortaro, one of the standard
-dictionaries, describes an *aktujo* as a container for documents, at its simplest a folded sheet of cardboard [16].
+dictionaries, describes an *aktujo* as a container for documents, at its simplest a folded sheet of cardboard [18].
 Said ak-TU-jo, stressed on the second-to-last syllable like every Esperanto word.
 
 ## Sources
@@ -218,33 +226,36 @@ Web pages retrieved on 2026-12-29 unless noted otherwise.
 
 [7] paperless-ngx, documentation, workflows. <https://docs.paperless-ngx.com/workflows/>
 
-[8] Mayan EDMS, documentation, features. <https://docs.mayan-edms.com/chapters/features.html>
+[8] Docspell, documentation, features. <https://docspell.org/docs/features/> (retrieved 2026-12-30)
 
-[9] Mayan EDMS, documentation, requirements. <https://docs.mayan-edms.com/chapters/requirements.html>
+[9] Docspell, README. <https://github.com/eikek/docspell> (retrieved 2026-12-30)
 
-[10] Papra, documentation, document encryption. <https://docs.papra.app/guides/document-encryption/>
+[10] Mayan EDMS, documentation, features. <https://docs.mayan-edms.com/chapters/features.html>
 
-[11] Nextcloud, encryption. <https://nextcloud.com/encryption/>
+[11] Mayan EDMS, documentation, requirements. <https://docs.mayan-edms.com/chapters/requirements.html>
 
-[12] Proton, support, *Proton Account recovery explained*. <https://proton.me/support/set-account-recovery-methods>
+[12] Papra, documentation, document encryption. <https://docs.papra.app/guides/document-encryption/>
+
+[13] Nextcloud, encryption. <https://nextcloud.com/encryption/>
+
+[14] Proton, support, *Proton Account recovery explained*. <https://proton.me/support/set-account-recovery-methods>
 (retrieved 2026-12-30)
 
-[13] Apple, support, *How to add a Legacy Contact for your Apple Account*. <https://support.apple.com/en-us/102631>
+[15] Apple, support, *How to add a Legacy Contact for your Apple Account*. <https://support.apple.com/en-us/102631>
 (retrieved 2026-12-30)
 
-[14] Bitwarden, help, *About Emergency Access*. <https://bitwarden.com/help/emergency-access/> (retrieved 2026-12-30)
+[16] Bitwarden, help, *About Emergency Access*. <https://bitwarden.com/help/emergency-access/> (retrieved 2026-12-30)
 
-[15] German Civil Code (BGB), section 2247. <https://www.gesetze-im-internet.de/englisch_bgb/englisch_bgb.html>
+[17] German Civil Code (BGB), section 2247. <https://www.gesetze-im-internet.de/englisch_bgb/englisch_bgb.html>
 (retrieved 2026-12-30)
 
-[16] Reta Vortaro, article *akt/o*, entry *aktujo*. <https://www.reta-vortaro.de/revo/art/akt.html> (retrieved
+[18] Reta Vortaro, article *akt/o*, entry *aktujo*. <https://www.reta-vortaro.de/revo/art/akt.html> (retrieved
 2026-11-04)
 
 ---
 
 ## Open points
 
-- OPEN: Docspell is not compared – its site could not be read on 2026-12-29.
 - OPEN: whether Mayan EDMS signs documents itself; its documentation speaks of checking signatures and of detached ones.
 - OPEN: that paperless-ngx has no approval or signing step rests on its documentation's list, not on its source code.
 - OPEN: an independent review of aktujo's cryptography; the vision above depends on it.
