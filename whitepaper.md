@@ -1,7 +1,7 @@
 ---
 title: aktujo
 subtitle: Your documents, kept safe – end to end
-version: 0.4
+version: 0.5
 status: Draft
 ---
 
@@ -218,6 +218,9 @@ akto   a document that attests something
 contract, a certificate – and the suffix *-ujo* makes a container for it. The Reta Vortaro, one of the standard
 dictionaries, describes an *aktujo* as a container for documents, at its simplest a folded sheet of cardboard [18].
 Said ak-TU-jo, stressed on the second-to-last syllable like every Esperanto word.
+
+The mark shows just that: a folder with a sheet in it and a keyhole in its front. A folder keeps things together. The
+keyhole says who may open it: whoever has the key, and nobody else.
 
 ## Sources
 
