@@ -111,7 +111,39 @@ Six principles come out of this:
 - **Built to be built in.** Sheet music, receipts and research papers are documents, too. Instead of every program
   inventing its own store for them, they can share one that is made well.
 
-## 5. The vision
+## 5. What has to last
+
+An archive that only its owner can open has a weak spot, and that is the owner. A provider who holds the keys can help
+somebody who has forgotten their password. aktujo cannot, and this is no oversight: whoever could help could also
+read. Proton, which encrypts mail and files, says it just as plainly: without a method of recovery, one risks losing
+access to one's data for good [11].
+
+With a single message that is annoying. With an archive that is to last for decades it is the most important question
+of all, because in the course of a life everything happens that can happen.
+
+**Something gets lost.** A phone falls into a lake, a laptop is stolen. An archive that is on several devices survives
+that. For the day when all of them are gone there is a recovery code, on paper, in a place that one would also choose
+for a spare key. A good program asks for this before there is anything to lose, in plain words, and does not hide it
+in the settings.
+
+**Somebody dies.** That is the very moment when documents are needed: the insurance policy, the deed to the house, the
+account nobody knew about. Others have found ways. With Apple one can name a person who gets access after one's death,
+with a key and the death certificate [12]. With Bitwarden a trusted person can ask for access and gets it after a
+waiting time, unless the owner refuses [13]. In aktujo, too, one should be able to settle during one's lifetime who
+may open what one day, without anybody getting in unnoticed.
+
+**The program goes out of use.** Every program does at some point, and this one will, too. That is why the originals
+stay as they came, byte for byte, in their own format. And that is why the whole archive can be put into an ordinary
+folder at any time, with everything that was read, filed and decided beside it, in a form that people and other
+programs can read. An archive is only as good as the way out of it.
+
+**Some paper has to stay paper.** A scan is not always worth as much as the sheet. In Germany, for example, a will
+made without a notary has to be written and signed by hand [14]. The scan helps to find it. It does not replace it.
+An archive should know this about a document and say where the paper lies.
+
+Safe does not only mean that no stranger gets in. It also means that the right person still does.
+
+## 6. The vision
 
 A letter arrives. You hold the phone over it, and it is where it belongs: straightened, readable, recognised as what it
 is, with its deadline noted. The paper can go. In ten years you will find it with two words, and you will be able to show that it
@@ -135,7 +167,7 @@ That is the aim: **a place for documents that is as private as the drawer at hom
 lasts as long as the documents have to. Whoever wants to leave can take everything along, in formats that other programs
 read.
 
-## 6. Why free and open
+## 7. Why free and open
 
 An archive is a promise over decades. Contracts, certificates and records of property outlive companies, price lists and
 business models. Whoever entrusts their documents to a program must be able to open them even when its makers no longer
@@ -149,7 +181,7 @@ free even when someone offers it as a service; the libraries and the apps under 
 in. There is one edition with everything in it, and no telemetry. A program that keeps people's most personal papers has
 no business reporting on them.
 
-## 7. The name
+## 8. The name
 
 ```
 akto   a document that attests something
@@ -159,7 +191,7 @@ akto   a document that attests something
 
 *aktujo* is Esperanto for a document folder. *akto* is an official document that attests something – a notice, a
 contract, a certificate – and the suffix *-ujo* makes a container for it. The Reta Vortaro, one of the standard
-dictionaries, describes an *aktujo* as a container for documents, at its simplest a folded sheet of cardboard [11].
+dictionaries, describes an *aktujo* as a container for documents, at its simplest a folded sheet of cardboard [15].
 Said ak-TU-jo, stressed on the second-to-last syllable like every Esperanto word.
 
 ## Sources
@@ -187,7 +219,18 @@ Web pages retrieved on 2026-12-29 unless noted otherwise.
 
 [10] Nextcloud, encryption. <https://nextcloud.com/encryption/>
 
-[11] Reta Vortaro, article *akt/o*, entry *aktujo*. <https://www.reta-vortaro.de/revo/art/akt.html> (retrieved
+[11] Proton, support, *Proton Account recovery explained*. <https://proton.me/support/set-account-recovery-methods>
+(retrieved 2026-12-30)
+
+[12] Apple, support, *How to add a Legacy Contact for your Apple Account*. <https://support.apple.com/en-us/102631>
+(retrieved 2026-12-30)
+
+[13] Bitwarden, help, *About Emergency Access*. <https://bitwarden.com/help/emergency-access/> (retrieved 2026-12-30)
+
+[14] German Civil Code (BGB), section 2247. <https://www.gesetze-im-internet.de/englisch_bgb/englisch_bgb.html>
+(retrieved 2026-12-30)
+
+[15] Reta Vortaro, article *akt/o*, entry *aktujo*. <https://www.reta-vortaro.de/revo/art/akt.html> (retrieved
 2026-11-04)
 
 ---
@@ -198,3 +241,5 @@ Web pages retrieved on 2026-12-29 unless noted otherwise.
 - OPEN: whether Mayan EDMS signs documents itself; its documentation speaks of checking signatures and of detached ones.
 - OPEN: that paperless-ngx has no approval or signing step rests on its documentation's list, not on its source code.
 - OPEN: an independent review of aktujo's cryptography; the vision above depends on it.
+- OPEN: access for somebody else after one's death or in an emergency is an aim; how it works without a server that decides
+  is not designed yet.
