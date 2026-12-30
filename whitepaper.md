@@ -107,7 +107,7 @@ If the archive lives on the devices of the people it belongs to, it needs no ser
 should be: a help for syncing, not the place where the documents are. What only passes through need not be readable
 there. And what is recognised, sorted and searched on one's own device can be found without anybody else reading it.
 
-Six principles come out of this:
+Seven principles come out of this:
 
 - **Your documents, your choice of place.** One device, several, a server of one's own, an organisation. Moving from one
   to the next is a sync, not a migration.
@@ -120,8 +120,15 @@ Six principles come out of this:
   and says is confirmed by someone who has read it.
 - **Every step on record.** Who added, changed, shared, approved or signed something is written into a log that cannot be
   altered unnoticed.
+- **Able to forget.** An archive that cannot delete anything is a trap. Whoever may do so can remove a document for
+  good. What stays is that something was deleted, by whom and when – not what it said.
 - **Built to be built in.** Sheet music, receipts and research papers are documents, too. Instead of every program
   inventing its own store for them, they can share one that is made well.
+
+aktujo does not begin at zero. Storing, encrypting, syncing and sharing are not questions about documents, and they
+are answered in [kernoid](https://kernoid.org), the core that aktujo is built on. The difference is simple: kernoid
+keeps files, aktujo understands documents. A file has a name and a size. A document is a contract, a receipt or a
+certificate; it has a date, a deadline and a history, and somebody has agreed to it or not.
 
 ## 5. What has to last
 
