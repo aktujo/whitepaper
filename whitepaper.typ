@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "e919776",
+  rev: "6e30994",
 )
 
 #emph[This paper says why aktujo exists and what it wants to become. What it can do today is in the
@@ -192,17 +192,19 @@ read.
 
 == 7. Why free and open
 <7-why-free-and-open>
-An archive is a promise over decades. Contracts, certificates and records of property outlive companies, price lists and
-business models. Whoever entrusts their documents to a program must be able to open them even when its makers no longer
-exist. That is possible only if anyone may read, run and carry on the program and the format.
+An archive is a promise over decades. Contracts, certificates and records of property outlive companies, price lists
+and business models. Whoever entrusts their documents to a program must be able to open them even when its makers no
+longer exist. That is possible only if anyone may read, run and carry on the program and the format. The story of
+#emph[Paperless] shows that this is more than a theory: the first project ended, and the archives lived on.
 
 Encryption needs openness for another reason: \"we cannot read your documents\" is a sentence one should not have to
 believe. It has to be possible to check it.
 
-aktujo is therefore free software, published by falkOSS: the program under AGPL-3.0-or-later, so that improvements stay
-free even when someone offers it as a service; the libraries and the apps under MIT, so that any program may build them
-in. There is one edition with everything in it, and no telemetry. A program that keeps people\'s most personal papers has
-no business reporting on them.
+aktujo is therefore free software. It is published by #link("https://falkoss.org")[falkOSS];, which is being founded to work
+for the common good and measures itself against its #link("https://github.com/falkoss/manifesto")[manifesto];. The program is
+under AGPL-3.0-or-later, so that improvements stay free even when someone offers it as a service; the libraries and
+the apps are under MIT, so that any program may build them in. There is one edition with everything in it, and no
+telemetry. A program that keeps people\'s most personal papers has no business reporting on them.
 
 == 8. The name
 <8-the-name>
